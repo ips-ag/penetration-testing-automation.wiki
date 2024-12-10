@@ -81,9 +81,22 @@ Depending on parameters like --risk and --level (see [official documentation](ht
 
 ### Old bad code - injection vulnerability
 
-![issue](https://github.com/user-attachments/assets/b7d23f50-8e9a-4af0-ab61-57cdca7e9a7f)
+![issue](https://github.com/user-attachments/assets/37d31936-bb9a-4ab6-8de1-6dd3f008b614)
 
 
+### Log file
+
+When specifying parameter `--output` with value pointing into a dictionary, sqlmap saves the session and other info there, inludint a log of vulnerabilities. In our case the log contents are:
+
+```
+sqlmap identified the following injection point(s) with a total of 78 HTTP(s) requests:
+---
+Parameter: #1* (URI)
+    Type: boolean-based blind
+    Title: AND boolean-based blind - WHERE or HAVING clause
+    Payload: http://localhost:7071/api/v1/data/7fb5a125-e21f-4c81-b6f9-58836b782364' AND 3203=3203 AND 'buhZ'='buhZ
+---
+```
 
 
 
