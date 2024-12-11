@@ -1,11 +1,11 @@
 ## The case
 
-Not exactly black box or even gray box testing, but enough as a POC for sqlmap.
+Not exactly black box or even gray box testing in this case, given our knowledge of the code, but enough as a POC for sqlmap. The code knowledge and changes allowed verification of results and test of a vulnerability fix.
 
 
 ### Vulnerability
 
-One of API's in customer's project was known to have a SQL injection vulnerability. It detected before any issues occurred and manually tested and fixed. Simple web service with REST API loading data from Azure Cosmos DB.
+One of API's in customer's project was known to have an SQL injection vulnerability. It had been detected before any issues occurred and manually tested and fixed. Simple web service with REST API loading data from Azure Cosmos DB.
 
 The code (altered for publication here) looked  like this:
 
@@ -22,7 +22,7 @@ public async Task<SampleDataModel> GetData(string id)
 }
 ```
 
-Notice the QueryDefinition creation. There, in the query itself is our issue. The value of "id" can contain many dangerous things. As proved by a simple attack that returns all documents from database. Obviously on the first was returned given how the code's written.
+Notice the QueryDefinition creation. There, in the query itself is our issue. The value of "id" can contain many dangerous things. As proved by a simple attack that returns all documents from Cosmos container. Obviously only the first was returned by the method, given the use of "FirstOrDefault".
 
 ```
 http://localhost:7071/api/v1/data/550e8400-e29b-41d4-a716-446655440001' OR 1=1 OR c.id='123123
@@ -54,13 +54,13 @@ homepage: [https://sqlmap.org/](https://sqlmap.org/)
 
 * Seen it described as ["with steep learning curve"](https://monovm.com/blog/best-sqli-detection-tools/#Here-are-the-9-Best-SQL-Injection-(SQLi)-Detection-Tools-for-2024:) but it's quite fine
   * it has tons of options and possibilities not used in this test
-* Used zip package and ran it with Python
+* Used zip package and ran it with Python on Windows
 
 ## Execution
 
 ### Parameters
 
-It's command line tool, so it's necessary to get familiar with its parameters. Although it has a *--wizard* switch which guides the user through specifying basic test options.
+It's a command line tool, so it's necessary to get familiar with its parameters. Although it has a *--wizard* switch which guides the user through specifying basic test options.
 
 ```bash
 python.exe .\sqlmap.py -u 'http://localhost:7071/api/v1/data/7fb5a125-e21f-4c81-b6f9-58836b782364*' --beep --flush-session --method GET
